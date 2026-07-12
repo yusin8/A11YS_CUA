@@ -1,0 +1,322 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1783608841006,
+  "projectRoot": "/home/ys/workspace/A11y-Agents",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "next",
+        "version": "16.2.9",
+        "category": "fullstack"
+      },
+      {
+        "name": "playwright",
+        "version": "1.61.1",
+        "category": "testing"
+      },
+      {
+        "name": "react",
+        "version": "19.2.4",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.2.4",
+        "category": "frontend"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": null,
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "lint": "eslint"
+    }
+  },
+  "conventions": {
+    "namingStyle": "camelCase",
+    "importStyle": "ES modules",
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "app",
+      "components",
+      "lib",
+      "public"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "app": {
+      "path": "app",
+      "purpose": "Application code",
+      "fileCount": 3,
+      "lastAccessed": 1783608840993,
+      "keyFiles": [
+        "favicon.ico",
+        "globals.css",
+        "layout.tsx"
+      ]
+    },
+    "components": {
+      "path": "components",
+      "purpose": "UI components",
+      "fileCount": 3,
+      "lastAccessed": 1783608840993,
+      "keyFiles": [
+        "app-sidebar.tsx",
+        "chat-history.tsx",
+        "chat.tsx"
+      ]
+    },
+    "hooks": {
+      "path": "hooks",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1783608840999,
+      "keyFiles": [
+        "use-mobile.ts"
+      ]
+    },
+    "lib": {
+      "path": "lib",
+      "purpose": "Library code",
+      "fileCount": 2,
+      "lastAccessed": 1783608840999,
+      "keyFiles": [
+        "chat-store.ts",
+        "utils.ts"
+      ]
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 5,
+      "lastAccessed": 1783608841000,
+      "keyFiles": [
+        "file.svg",
+        "globe.svg",
+        "next.svg",
+        "vercel.svg",
+        "window.svg"
+      ]
+    },
+    "app/api": {
+      "path": "app/api",
+      "purpose": "API routes",
+      "fileCount": 0,
+      "lastAccessed": 1783608841003,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "lib/agents/user/tools.ts",
+      "accessCount": 32,
+      "lastAccessed": 1783868452141,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/session.ts",
+      "accessCount": 14,
+      "lastAccessed": 1783868525564,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/crawler/focus_indicator.ts",
+      "accessCount": 12,
+      "lastAccessed": 1783868264974,
+      "type": "file"
+    },
+    {
+      "path": "components/chat.tsx",
+      "accessCount": 9,
+      "lastAccessed": 1783616437326,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/report/fix_advisor.ts",
+      "accessCount": 8,
+      "lastAccessed": 1783650446359,
+      "type": "file"
+    },
+    {
+      "path": "app/api/agents/user/route.ts",
+      "accessCount": 6,
+      "lastAccessed": 1783650539170,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/prompts.ts",
+      "accessCount": 4,
+      "lastAccessed": 1783650984974,
+      "type": "file"
+    },
+    {
+      "path": "components/chat-history.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1783617938557,
+      "type": "file"
+    },
+    {
+      "path": "components/ai-elements/conversation.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1783611906077,
+      "type": "file"
+    },
+    {
+      "path": "app/(main)/user/page.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1783618989518,
+      "type": "file"
+    },
+    {
+      "path": "app/(main)/expert/page.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1783619000230,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/cost.ts",
+      "accessCount": 2,
+      "lastAccessed": 1783650724759,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/rules/keyboard_rules.ts",
+      "accessCount": 2,
+      "lastAccessed": 1783868015507,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/judges/check2.ts",
+      "accessCount": 2,
+      "lastAccessed": 1783868099178,
+      "type": "file"
+    },
+    {
+      "path": "next.config.ts",
+      "accessCount": 2,
+      "lastAccessed": 1783868714470,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 2,
+      "lastAccessed": 1783868731909,
+      "type": "file"
+    },
+    {
+      "path": "components/ui/sidebar.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1783611764012,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/annotate.ts",
+      "accessCount": 1,
+      "lastAccessed": 1783616301777,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/skills/keyboard-diagnosis/SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1783616388748,
+      "type": "file"
+    },
+    {
+      "path": "components/app-sidebar.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1783617600434,
+      "type": "file"
+    },
+    {
+      "path": "app/api/annotations/[key]/route.ts",
+      "accessCount": 1,
+      "lastAccessed": 1783621682035,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/crawler/focus_escape.ts",
+      "accessCount": 1,
+      "lastAccessed": 1783649239189,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/rules/data/keyboard-rules.json",
+      "accessCount": 1,
+      "lastAccessed": 1783867947208,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/rules/data/check2-params.json",
+      "accessCount": 1,
+      "lastAccessed": 1783867948428,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/rules/data/check4-params.json",
+      "accessCount": 1,
+      "lastAccessed": 1783867968476,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/rules/data/method-labels.json",
+      "accessCount": 1,
+      "lastAccessed": 1783867970284,
+      "type": "file"
+    },
+    {
+      "path": "scripts/smoke.ts",
+      "accessCount": 1,
+      "lastAccessed": 1783868653999,
+      "type": "file"
+    },
+    {
+      "path": "scripts/rules-check.ts",
+      "accessCount": 1,
+      "lastAccessed": 1783868700947,
+      "type": "file"
+    },
+    {
+      "path": "lib/agents/user/rules/RULES.md",
+      "accessCount": 1,
+      "lastAccessed": 1783869440502,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

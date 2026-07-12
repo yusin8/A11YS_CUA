@@ -1,0 +1,17 @@
+{
+  "nativeInteractiveKinds": [
+    "a-href",
+    "area-href",
+    "audio-controls",
+    "button",
+    "summary",
+    "embed",
+    "iframe",
+    "img-usemap",
+    "input",
+    "select",
+    "textarea",
+    "video-controls",
+    "contenteditable"
+  ]
+}

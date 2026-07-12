@@ -1,0 +1,8 @@
+{
+  "contrastMin": 3,
+  "scaleChangeMin": 2.6,
+  "rotationChangeMin": 2,
+  "clipSidesMin": 3,
+  "effectiveThicknessMin": 2,
+  "uaMinThickness": 2
+}
