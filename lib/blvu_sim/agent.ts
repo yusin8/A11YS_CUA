@@ -1,4 +1,6 @@
 import { ChatOpenAI } from "@langchain/openai";
+import { ChatAnthropic } from "@langchain/anthropic";
+import type { Runnable } from "@langchain/core/runnables";
 import type { Browser, Page } from "playwright";
 import { z } from "zod";
 import { PRICING } from "../agents/user/cost";
@@ -13,6 +15,8 @@ const pressKeys = ["Tab", "Shift+Tab", "Enter", "Space", "Escape", "ArrowDown", 
 
 const actionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("press"), key: z.enum(pressKeys) }),
+  // 스크린리더 H키(빠른 헤딩 탐색) 모사: 다음/이전 제목으로 가상 포커스를 점프시켜 낭독
+  z.object({ action: z.literal("jumpHeading"), direction: z.enum(["next", "prev"]) }),
   z.object({ action: z.literal("type"), text: z.string().min(1) }),
   z.object({ action: z.literal("click"), selector: z.string().min(1) }),
   z.object({ action: z.literal("fill"), selector: z.string().min(1), text: z.string() }),
@@ -93,6 +97,8 @@ export interface RunMetrics {
   navKeyPresses: number;
   shiftTabPresses: number;
   mouseActions: number;
+  /** 헤딩 점프(스크린리더 H키) 사용 횟수 — 구조 탐색 전략 관측용 */
+  headingJumps: number;
 }
 
 export interface RunResult {
@@ -124,13 +130,17 @@ function buildSystemPrompt(config: ExperimentConfig): string {
     lines.push("지각: 페이지 요약과 인터랙티브 요소 목록이 주어진다.");
   }
   if (config.keyboardOnly) {
-    lines.push(`행동: press(key: ${pressKeys.join("|")}) — 키 입력, type(text) — 현재 포커스에 입력, done — 종료 선언. 마우스는 쓸 수 없다.`);
+    lines.push(`행동: press(key: ${pressKeys.join("|")}) — 키 입력, jumpHeading(direction: next|prev) — 제목 점프, type(text) — 현재 포커스에 입력, done — 종료 선언. 마우스는 쓸 수 없다.`);
   } else {
     lines.push(
-      `행동: press(key), type(text), click(selector), fill(selector, text), done — 종료 선언.`,
+      `행동: press(key), jumpHeading(direction: next|prev), type(text), click(selector), fill(selector, text), done — 종료 선언.`,
       `selector는 CSS(#id, [aria-label="이름"]) 외에 text="보이는 텍스트" 또는 role=button[name="이름"] 형식도 가능하다(id 없는 요소는 이걸 써라).`,
     );
   }
+  lines.push(
+    "jumpHeading(스크린리더 H키): 제목(헤딩) 단위로 페이지를 빠르게 훑고 원하는 영역(뉴스레터/상품/필터/기능 섹션 등)으로 바로 점프할 때 써라. Tab 연타보다 구조 파악이 빠르다.",
+    "목표 요소를 지나쳤거나 못 찾겠으면 Shift+Tab으로 되돌아가 다시 확인하라(백트래킹). 스크린리더 사용자는 앞으로만 가지 않고 자주 되돌아가며 탐색한다 — 한 방향으로만 순회하다 실패하지 말 것.",
+  );
   if (config.belief) {
     lines.push(
       "매 응답에 belief(믿음상태)를 갱신하라: location(지금 어디에 있나), progress(지금까지 한 일과 확인된 결과),",
@@ -151,6 +161,7 @@ function buildSystemPrompt(config: ExperimentConfig): string {
     "주어진 수단으로는 완수가 불가능하다고 판단되면 done(taskCompleted=false)로 선언하고 이유(reason)에 어떤 장벽 때문인지 적어라.",
     "반드시 아래 형식의 JSON 하나만 출력한다. action은 중첩 객체다:",
     '{"thought":"짧은 생각","action":{"action":"press","key":"Tab"}}',
+    '{"action":{"action":"jumpHeading","direction":"next"}}',
     '{"action":{"action":"type","text":"김철수"}}',
     config.keyboardOnly ? "" : '{"action":{"action":"click","selector":"#some-id"}} / {"action":{"action":"fill","selector":"#some-id","text":"값"}}',
     '{"action":{"action":"done","taskCompleted":true,"reason":"..."}}',
@@ -187,9 +198,30 @@ async function readEvents(page: Page) {
   return events as { type: string; target: string; text?: string; timestamp: number }[];
 }
 
+/** 스크린리더 H키 모사: 현재 포커스 기준 다음/이전 제목으로 가상 포커스 이동(비포커스 헤딩엔 tabindex=-1 부여) */
+const jumpHeadingJs = (dir: "next" | "prev") => `(() => {
+  const dir = ${JSON.stringify(dir)};
+  const hs = Array.from(document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]')).filter((el) => el.getClientRects().length > 0);
+  if (!hs.length) return false;
+  const a = (document.activeElement && document.activeElement !== document.body && document.activeElement !== document.documentElement) ? document.activeElement : null;
+  let target = null;
+  if (!a) target = dir === 'next' ? hs[0] : hs[hs.length - 1];
+  else if (dir === 'next') target = hs.find((h) => a.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING) || null;
+  else { const before = hs.filter((h) => a.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_PRECEDING); target = before.length ? before[before.length - 1] : null; }
+  if (!target) return false;
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus();
+  target.scrollIntoView({ block: 'center' });
+  return true;
+})()`;
+
 async function executeAction(page: Page, action: AgentAction, timeoutMs: number): Promise<string | undefined> {
   try {
     if (action.action === "press") await page.keyboard.press(action.key === "Space" ? "Space" : action.key);
+    else if (action.action === "jumpHeading") {
+      const moved = (await page.evaluate(jumpHeadingJs(action.direction))) as boolean;
+      if (!moved) return action.direction === "next" ? "다음 제목이 없음" : "이전 제목이 없음";
+    }
     else if (action.action === "type") await page.keyboard.type(action.text);
     else if (action.action === "click") await page.click(action.selector, { timeout: timeoutMs });
     else if (action.action === "fill") await page.fill(action.selector, action.text, { timeout: timeoutMs });
@@ -206,13 +238,21 @@ export async function runTask(
   task: TaskDef,
   variant: Variant,
   config: ExperimentConfig,
-  options: { model?: string; limits?: RunLimits } = {},
+  options: { model?: string; limits?: RunLimits; maxStepsOverride?: number } = {},
 ): Promise<RunResult> {
   const model = options.model ?? DEFAULT_MODEL;
   const limits = options.limits ?? DEFAULT_LIMITS;
-  const llm = new ChatOpenAI({ model, temperature: 0, maxTokens: 2048 }).withConfig({
-    response_format: { type: "json_object" },
-  });
+  // Claude(Anthropic)는 ChatAnthropic 사용 — response_format(json_object) 미지원이라 프롬프트+파서에 의존.
+  // 신형 OpenAI(gpt-5.6/5.5/o-series)는 temperature=0 미지원(기본값 1만) → 생략. 구형은 재현성 위해 0 유지.
+  const isClaude = /^claude/.test(model);
+  const forcesDefaultTemp = /^(gpt-5\.6|gpt-5\.5|o\d)/.test(model);
+  const llm: Runnable = isClaude
+    ? new ChatAnthropic({ model, temperature: 0, maxTokens: 2048 })
+    : new ChatOpenAI({
+        model,
+        maxTokens: 2048,
+        ...(forcesDefaultTemp ? {} : { temperature: 0 }),
+      }).withConfig({ response_format: { type: "json_object" } });
   const system = buildSystemPrompt(config);
 
   const locale = task.locale ?? "ko-KR";
@@ -221,11 +261,11 @@ export async function runTask(
     extraHTTPHeaders: { "Accept-Language": `${locale},${locale.split("-")[0]};q=0.9` },
   });
   const page = await context.newPage();
-  const maxSteps = task.maxSteps ?? limits.maxSteps;
+  const maxSteps = options.maxStepsOverride ?? task.maxSteps ?? limits.maxSteps;
   const metrics: RunMetrics = {
     steps: 0, wallMs: 0, inputTokens: 0, outputTokens: 0, costUsd: 0,
     tabPresses: 0, silentActivations: 0, parseRetries: 0,
-    keyPresses: 0, navKeyPresses: 0, shiftTabPresses: 0, mouseActions: 0,
+    keyPresses: 0, navKeyPresses: 0, shiftTabPresses: 0, mouseActions: 0, headingJumps: 0,
   };
   const trace: StepRecord[] = [];
   const history: string[] = [];
@@ -330,6 +370,10 @@ function recordActionMetrics(metrics: RunMetrics, action: AgentAction): void {
     }
     if (action.key === "Tab") metrics.tabPresses += 1;
     if (action.key === "Shift+Tab") { metrics.tabPresses += 1; metrics.shiftTabPresses += 1; }
+  } else if (action.action === "jumpHeading") {
+    metrics.keyPresses += 1;
+    metrics.navKeyPresses += 1;
+    metrics.headingJumps += 1;
   } else if (action.action === "type") {
     metrics.keyPresses += action.text.length;
   } else if (action.action === "click") {
@@ -341,7 +385,7 @@ function recordActionMetrics(metrics: RunMetrics, action: AgentAction): void {
 }
 
 async function invokeWithRetry(
-  llm: ReturnType<ChatOpenAI["withConfig"]>,
+  llm: Runnable,
   system: string,
   user: string,
   metrics: RunMetrics,

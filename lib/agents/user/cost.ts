@@ -18,6 +18,14 @@ export const PRICING: Record<string, { in: number; out: number }> = {
     in: Number(process.env.PRICE_MINI_IN) || 0.25,
     out: Number(process.env.PRICE_MINI_OUT) || 2.0,
   },
+  "gpt-5.6-terra": {
+    in: Number(process.env.PRICE_TERRA_IN) || 2.5,
+    out: Number(process.env.PRICE_TERRA_OUT) || 15.0,
+  },
+  "claude-sonnet-4-5": {
+    in: Number(process.env.PRICE_SONNET45_IN) || 3.0,
+    out: Number(process.env.PRICE_SONNET45_OUT) || 15.0,
+  },
   "gpt-4o": {
     in: Number(process.env.PRICE_4O_IN) || 2.5,
     out: Number(process.env.PRICE_4O_OUT) || 10.0,

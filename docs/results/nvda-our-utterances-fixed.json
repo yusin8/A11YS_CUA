@@ -1,0 +1,42 @@
+{
+  "variant": "fixed",
+  "capturedAt": null,
+  "count": 5,
+  "sequence": [
+    {
+      "index": 0,
+      "role": "textbox",
+      "name": "이름",
+      "states": [],
+      "utterance": "이름, 편집창, 빈칸"
+    },
+    {
+      "index": 1,
+      "role": "textbox",
+      "name": "이메일",
+      "states": [],
+      "utterance": "이메일, 편집창, 빈칸"
+    },
+    {
+      "index": 2,
+      "role": "button",
+      "name": "구독",
+      "states": [],
+      "utterance": "구독, 버튼"
+    },
+    {
+      "index": 3,
+      "role": "button",
+      "name": "담기",
+      "states": [],
+      "utterance": "담기, 버튼"
+    },
+    {
+      "index": 4,
+      "role": "button",
+      "name": "필터 열기",
+      "states": [],
+      "utterance": "필터 열기, 버튼"
+    }
+  ]
+}

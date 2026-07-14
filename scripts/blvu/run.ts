@@ -21,6 +21,7 @@ const repeat = Number(options.get("repeat") ?? "1");
 const model = options.get("model") ?? DEFAULT_MODEL;
 const runId = options.get("run-id") ?? new Date().toISOString().replace(/[:.]/g, "-");
 const headless = options.get("headless") !== "false";
+const maxStepsOverride = options.has("max-steps") ? Number(options.get("max-steps")) : undefined;
 
 if (!process.env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY가 필요합니다 (.env.local)");
 if (!Number.isInteger(repeat) || repeat < 1) throw new Error("--repeat는 1 이상의 정수");
@@ -71,7 +72,7 @@ try {
       const job = jobs[next++];
       let result: RunResult | { error: string };
       try {
-        result = await runTask(browser, getTask(job.taskId), job.variant, job.config, { model });
+        result = await runTask(browser, getTask(job.taskId), job.variant, job.config, { model, maxStepsOverride });
       } catch (error) {
         result = { error: error instanceof Error ? error.message : String(error) };
       }

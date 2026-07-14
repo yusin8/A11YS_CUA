@@ -2,6 +2,7 @@
   "name": "a11y-agents",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,11 +17,15 @@
     "transitions:run": "bun scripts/transitions/run.ts",
     "transitions:evaluate": "bun scripts/transitions/evaluate.ts",
     "blvu:run": "bun scripts/blvu/run.ts",
+    "blvu:run:win": "node --env-file=.env.local --import tsx scripts/blvu/run.ts",
+    "blvu:channel-probe:win": "node --env-file=.env.local --import tsx scripts/blvu/channel-probe.ts",
+    "blvu:site-drift:win": "node --env-file=.env.local --import tsx scripts/blvu/site-drift.ts",
     "blvu:evaluate": "bun scripts/blvu/evaluate.ts"
   },
   "dependencies": {
     "@ai-sdk/langchain": "^2.0.209",
     "@ai-sdk/react": "^3.0.204",
+    "@langchain/anthropic": "^1.5.1",
     "@langchain/core": "^1.1.48",
     "@langchain/openai": "^1.4.7",
     "@radix-ui/react-use-controllable-state": "^1.2.3",
@@ -64,6 +69,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "tailwindcss": "^4",
+    "tsx": "^4.23.1",
     "typescript": "^5"
   }
 }
