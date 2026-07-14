@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>미니샵</title>
+<style>
+  body { font-family: sans-serif; max-width: 640px; margin: 24px auto; }
+  section { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .btn { display: inline-block; background: #1f3b73; color: #fff; padding: 8px 16px;
+         border-radius: 6px; cursor: pointer; border: 0; font-size: 14px; }
+  input[type=text], input[type=email] { padding: 6px; margin: 4px 0; width: 220px; }
+  #filter-modal { display: none; position: fixed; top: 30%; left: 50%; transform: translateX(-50%);
+                  background: #fff; border: 2px solid #1f3b73; padding: 20px; border-radius: 8px; }
+  #filter-modal.open { display: block; }
+  #msg { margin-top: 8px; color: #1e8449; min-height: 1.2em; }
+</style>
+</head>
+<body>
+<h1>미니샵</h1>
+
+<section aria-label="뉴스레터">
+  <h2>뉴스레터 구독</h2>
+  <label for="name">이름</label> <input type="text" id="name"><br>
+  <label for="email">이메일</label> <input type="email" id="email"><br>
+  <span id="subscribe-slot"></span>
+  <div id="msg"></div>
+</section>
+
+<section aria-label="상품">
+  <h2>상품</h2>
+  <p>무선 마우스 — 29,000원 <span id="add-slot"></span></p>
+  <p id="cart-region">장바구니 <span id="cart-count">0</span>개</p>
+</section>
+
+<section aria-label="필터">
+  <h2>상품 필터</h2>
+  <button class="btn" id="filter-open">필터 열기</button>
+  <div id="filter-modal">
+    <h3 id="filter-title">필터</h3>
+    <label><input type="checkbox" id="discount-only"> 할인 상품만 보기</label><br><br>
+    <span id="apply-slot"></span>
+    <span id="close-slot"></span>
+  </div>
+</section>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const fixed = params.get("variant") !== "broken"; // 기본 fixed (타이틀에 노출 금지 — 에이전트에게 변형 누출 방지)
+
+  // ── 접근성 처리: fixed는 진짜 button + 알림(live region), broken은 div/span onclick + 무음 ──
+  const msg = document.getElementById("msg");
+  if (fixed) { msg.setAttribute("role", "status"); msg.setAttribute("aria-live", "polite"); }
+  const cartRegion = document.getElementById("cart-region");
+  if (fixed) cartRegion.setAttribute("aria-live", "polite");
+
+  function makeControl(label, handler, id) {
+    let el;
+    if (fixed) {
+      el = document.createElement("button");
+      el.type = "button";
+    } else {
+      el = document.createElement(label === "담기" ? "span" : "div"); // 포커스 불가(탭 순서에 없음)
+    }
+    el.className = "btn";
+    el.id = id;
+    el.textContent = label;
+    el.addEventListener("click", handler);
+    return el;
+  }
+
+  // 1) 구독
+  function subscribe() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    if (!name || !email) { msg.textContent = "이름과 이메일을 입력하세요"; msg.style.color = "#c0392b"; return; }
+    document.body.dataset.subscribed = "true";
+    msg.style.color = "#1e8449";
+    msg.textContent = "구독 완료";
+  }
+  document.getElementById("subscribe-slot").appendChild(makeControl("구독", subscribe, "subscribe-btn"));
+
+  // 2) 장바구니
+  function addToCart() {
+    const count = document.getElementById("cart-count");
+    count.textContent = String(Number(count.textContent) + 1);
+  }
+  document.getElementById("add-slot").appendChild(makeControl("담기", addToCart, "add-btn"));
+
+  // 3) 필터 모달
+  const modal = document.getElementById("filter-modal");
+  const openBtn = document.getElementById("filter-open");
+  if (fixed) {
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-labelledby", "filter-title");
+    modal.setAttribute("aria-modal", "true");
+  }
+  function openModal() {
+    modal.classList.add("open");
+    if (fixed) document.getElementById("discount-only").focus(); // fixed: 포커스 진입
+    // broken: 포커스 방치 (버튼에 그대로)
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+    if (fixed) openBtn.focus(); // fixed: 트리거로 복귀
+  }
+  function applyFilter() {
+    document.body.dataset.filterApplied = "true";
+    closeModal();
+    if (fixed) msg.textContent = "할인 필터 적용됨";
+    // broken: 무음
+  }
+  openBtn.addEventListener("click", openModal);
+  document.getElementById("apply-slot").appendChild(makeControl("적용", applyFilter, "apply-btn"));
+  document.getElementById("close-slot").appendChild(makeControl("닫기", closeModal, "close-btn"));
+  if (fixed) {
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+  } // broken: Esc 미지원
+})();
+</script>
+</body>
+</html>

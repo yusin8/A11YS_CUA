@@ -44,3 +44,12 @@ next-env.d.ts
 .chats/
 .gstack/
 .annotations/
+.omx/drafts/
+.omx/state/transition-runs/
+datasets/
+
+# 세션/런타임 산출물 (인수인계 리포에서 제외)
+.omx/
+.omc/
+.chats/
+tsconfig.tsbuildinfo

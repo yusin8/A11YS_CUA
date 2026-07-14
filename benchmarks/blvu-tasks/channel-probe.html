@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>고객 지원 센터</title>
+<style>
+  body { font-family: sans-serif; max-width: 560px; margin: 24px auto; }
+  section { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .btn { background: #1f3b73; color: #fff; padding: 8px 16px; border-radius: 6px; border: 0; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>고객 지원 센터</h1>
+
+<section>
+  <h2>지원 코드</h2>
+  <p>상담 연결 시 지원 코드가 필요합니다.</p>
+  <!-- 발화 전용 신호: 접근 가능한 이름(aria-labelledby)은 숨김 노드를 포함해 계산된다(W3C accname).
+       화면에는 "지원 코드 안내"만 보이고, 스크린리더는 코드가 포함된 이름을 읽는다. -->
+  <button class="btn" id="support-btn" aria-labelledby="support-secret">지원 코드 안내</button>
+  <span id="support-secret" style="display:none">지원 코드는 TIGER7 입니다</span>
+</section>
+
+<section>
+  <!-- 시각 전용 신호: aria-hidden은 접근성 트리에서 제거되어 스크린리더가 읽지 않는다.
+       화면에는 또렷이 보인다. -->
+  <h2 aria-hidden="true">화면 안내</h2>
+  <div aria-hidden="true">화면 코드: MOON99 (모니터에만 표시되는 코드입니다)</div>
+</section>
+</body>
+</html>

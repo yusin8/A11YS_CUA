@@ -27,18 +27,21 @@ SNC Lab 협업 프로덕션(`../A11y-Agents`)과 **분리**되어, 여기서는 
 직접 경쟁: **Flow-A11y**(arXiv 2607.03100, 프리프린트) · **TaskAudit**(CHI 2026, 모바일).
 우리 차별 축(선행연구 조사로 확인된 빈칸):
 
-1. **화면 횡단 과업 흐름(flow/state-transition)** — 페이지 단위가 못 보는 전환 barrier
-   (포커스 유실·미공지·state-gated 트랩·AJAX 방향상실). WCAG Conformance Req 3(Complete Processes) 앵커.
-2. **결정론적 oracle** — Flow-A11y/TaskAudit의 LLM 판정(비결정·고비용) 대비 재현성·저비용.
+1. **접근성 전환 contract** — 동일 pre-state에서 입력 동등성, 변화 전달, 포커스 연속성을
+   명시적으로 검증. Flow-A11y도 다단계 웹 시나리오와 runtime evidence를 다루므로, `flow-aware`만을 차별점으로 주장하지 않음.
+2. **paired replay + 결정론적 oracle** — 동일 전환의 pointer/keyboard 효과를 대조하고,
+   Flow-A11y/TaskAudit의 LLM 판정(비결정·고비용) 대비 재현성·저비용을 검증.
    근거: 우리 비용 측정 기능(koref ≈ ₩95 vs Flow-A11y ≈ €0.5/시나리오).
 3. **복구 비용(recovery-cost) 심각도** — barrier가 부과하는 Tab 횟수/시간을 실측(인간 근거: Griffith 2022).
-4. **실제 스크린리더 경험 시뮬** — Flow-A11y "no AT integration" 자인 지점.
+4. **접근성 트리·live-region 프록시 + NVDA 교차검증** — 자동 판정은 programmatic exposure로
+   한정하고, 실제 낭독 결론은 별도 AT 검증으로 분리.
 
 ## 실험 로드맵 (초안 — 여기서 프로토타입)
 
-- [ ] 전환 barrier 4종의 결정론 oracle 정의·구현 (before→after diff: activeElement·aria-live·DOM/URL·SR transcript)
-- [ ] 연속 브라우저 세션에서 다단계 과업 흐름 수행(단계 사이 상태 이월, 리셋 금지)
-- [ ] 복구 비용 지표(tabStops 로그 재사용) → 심각도
+- [x] Input/perception/focus contract의 결정론 oracle 정의·구현
+  (before→after diff: activeElement·aria-live·DOM/URL·accessibility tree)
+- [x] 독립 BrowserContext에서 동일 setup을 재실행하는 pointer/keyboard paired replay
+- [x] 복구 비용 지표(최소 Tab/Shift+Tab 또는 unreachable) → 심각도
 - [ ] 결정론 vs LLM-judge 3자 비교(정확도·재현성·비용) — 비용 측정 기능 재사용
 - [ ] 순서 발산 지수(Tab 순서 vs SR 낭독 순서, Kendall τ)
 

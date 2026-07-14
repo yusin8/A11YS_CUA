@@ -1,0 +1,105 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+    <title>DATC 프로토타입 데모 — J씨 시나리오</title><style>
+    body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;max-width:1000px;margin:0 auto;padding:32px;color:#1a1a1a;line-height:1.5}
+    h1{border-bottom:3px:solid #1f3b73;border-bottom:3px solid #1f3b73;padding-bottom:8px}
+    .kpi{display:flex;gap:16px;margin:16px 0}
+    .kpi div{background:#f0f4fb;border:1px solid #d3ddef;border-radius:8px;padding:12px 18px}
+    .kpi b{font-size:26px;color:#1f3b73;display:block}
+    .card{border:1px solid #d8d8d8;border-radius:10px;padding:18px;margin:18px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+    .scene{font-weight:700;font-size:17px;margin-bottom:10px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .broken{background:#fdecec;border:1px solid #f0b3b3;border-radius:8px;padding:12px}
+    .fixed{background:#eafaf0;border:1px solid #a9dcc0;border-radius:8px;padding:12px}
+    .tag{display:inline-block;font-weight:700;padding:2px 10px;border-radius:12px;font-size:13px}
+    .fail{background:#c0392b;color:#fff}.pass{background:#1e8449;color:#fff}
+    code{background:#eef;border-radius:4px;padding:1px 6px;font-size:13px}
+    .rec{margin-top:8px;color:#a04000;font-weight:600}
+    img{max-width:100%;border:1px solid #ccc;border-radius:6px;margin-top:10px}
+    .reason{color:#444;font-size:13px;margin-top:6px}
+    .contract{color:#1f3b73;font-size:13px;font-weight:600}
+    </style></head><body>
+    <h1>DATC 프로토타입 데모 — 프로토타입이 실제로 잡는가</h1>
+    <p>전맹 사용자 J씨의 항공 예약 실패 4장면을, 접근성 broken/fixed로 만든 통제 전환에 대해
+    <b>DATC 사용자 에이전트가 실제로 키를 눌러 판정</b>한 결과입니다. 판정은 LLM이 아니라 결정론적 코드가 수행합니다.</p>
+    <div class="kpi">
+      <div><b>30/30</b>broken 전환 탐지 (검사 전체)</div>
+      <div><b>0</b>정상(fixed) 오탐</div>
+      <div><b>60</b>전환 실행 (이번 런)</div>
+    </div>
+    
+        <div class="card">
+          <div class="scene">① 날짜 필터 적용 후 &#x27;바뀐 결과 수&#x27;가 보조기술에 노출되지 않음</div>
+          <div class="contract">검사 계약: Perception equivalence</div>
+          <div class="grid">
+            <div class="broken">
+              <span class="tag fail">DATC 판정: FAIL</span>
+              <div style="margin-top:8px">코드: <code>SILENT_TRANSITION</code></div>
+              <div class="reason">The state changed without an accessibility-tree, live-region, or focus signal (programmatic exposure absent).</div>
+              
+              <img src="assets/perception-result-count--broken-keyboard.png" alt="evidence">
+            </div>
+            <div class="fixed">
+              <span class="tag pass">DATC 판정: PASS</span>
+              <div style="margin-top:8px">코드: <code>PROGRAMMATICALLY_EXPOSED</code></div>
+              <div class="reason">동일 전환의 접근성 수정본은 통과. 같은 오라클, 코드 변경 없이 판정만 달라짐.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="scene">② 모달을 닫자 포커스가 결과가 아닌 페이지 최상단으로 유실</div>
+          <div class="contract">검사 계약: Focus continuity</div>
+          <div class="grid">
+            <div class="broken">
+              <span class="tag fail">DATC 판정: FAIL</span>
+              <div style="margin-top:8px">코드: <code>FOCUS_RESTORE_FAILED</code></div>
+              <div class="reason">Closing the transition did not restore focus to its trigger.</div>
+              <div class="rec">↳ 복구비용: 복구에 최소 4회 키 입력</div>
+              <img src="assets/focus-modal-close--broken-keyboard.png" alt="evidence">
+            </div>
+            <div class="fixed">
+              <span class="tag pass">DATC 판정: PASS</span>
+              <div style="margin-top:8px">코드: <code>FOCUS_CONTINUOUS</code></div>
+              <div class="reason">동일 전환의 접근성 수정본은 통과. 같은 오라클, 코드 변경 없이 판정만 달라짐.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="scene">③ 결제 필수입력 누락 오류가 낭독되지 않음</div>
+          <div class="contract">검사 계약: Perception equivalence</div>
+          <div class="grid">
+            <div class="broken">
+              <span class="tag fail">DATC 판정: FAIL</span>
+              <div style="margin-top:8px">코드: <code>SILENT_TRANSITION</code></div>
+              <div class="reason">The state changed without an accessibility-tree, live-region, or focus signal (programmatic exposure absent).</div>
+              
+              <img src="assets/perception-validation--broken-keyboard.png" alt="evidence">
+            </div>
+            <div class="fixed">
+              <span class="tag pass">DATC 판정: PASS</span>
+              <div style="margin-top:8px">코드: <code>PROGRAMMATICALLY_EXPOSED</code></div>
+              <div class="reason">동일 전환의 접근성 수정본은 통과. 같은 오라클, 코드 변경 없이 판정만 달라짐.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="scene">④ 확인 모달에서 키보드로 빠져나올 수 없음(트랩)</div>
+          <div class="contract">검사 계약: Focus continuity</div>
+          <div class="grid">
+            <div class="broken">
+              <span class="tag fail">DATC 판정: FAIL</span>
+              <div style="margin-top:8px">코드: <code>FOCUS_ESCAPE_FAILED</code></div>
+              <div class="reason">Escape did not dismiss or leave the active transition container.</div>
+              <div class="rec">↳ 복구비용: 복구 불가 (300회 내 미도달)</div>
+              <img src="assets/focus-trap--broken-keyboard.png" alt="evidence">
+            </div>
+            <div class="fixed">
+              <span class="tag pass">DATC 판정: PASS</span>
+              <div style="margin-top:8px">코드: <code>FOCUS_CONTINUOUS</code></div>
+              <div class="reason">동일 전환의 접근성 수정본은 통과. 같은 오라클, 코드 변경 없이 판정만 달라짐.</div>
+            </div>
+          </div>
+        </div>
+    <p style="color:#666;font-size:13px;margin-top:24px">
+    ※ 통제 fixture(engineering validation). 실사이트·전문가 GT 평가는 별도. 재현:
+    <code>bun scripts/transitions/run.ts --manifest benchmarks/transition-contracts/manifest.v1.json</code></p>
+    </body></html>

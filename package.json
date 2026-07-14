@@ -7,8 +7,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "bun test",
     "smoke": "bun scripts/smoke.ts",
-    "rules:check": "bun scripts/rules-check.ts"
+    "rules:check": "bun scripts/rules-check.ts",
+    "transitions:generate": "bun scripts/transitions/generate.ts",
+    "transitions:approve": "bun scripts/transitions/approve.ts",
+    "transitions:seed": "bun scripts/transitions/seed-benchmark.ts",
+    "transitions:run": "bun scripts/transitions/run.ts",
+    "transitions:evaluate": "bun scripts/transitions/evaluate.ts",
+    "blvu:run": "bun scripts/blvu/run.ts",
+    "blvu:evaluate": "bun scripts/blvu/evaluate.ts"
   },
   "dependencies": {
     "@ai-sdk/langchain": "^2.0.209",

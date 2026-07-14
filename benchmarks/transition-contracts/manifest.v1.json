@@ -1,0 +1,3783 @@
+{
+  "schemaVersion": "1",
+  "id": "datc-transition-contracts",
+  "benchmarkVersion": "1.0.0",
+  "createdAt": "2026-07-12T18:14:17.600Z",
+  "scenarios": [
+    {
+      "schemaVersion": "1",
+      "id": "input-custom-button--broken",
+      "description": "development:custom-button:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-custom-button&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "284990d38b1dd003abf86fab6fde883d3c22a6700ba02e82ba0070c0c2006598"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-custom-button--fixed",
+      "description": "development:custom-button:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-custom-button&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "43dbcae2e47c466bf8b4cb07ea9d406e61095cb7c44444c6d3d6ddcee35fcc2e"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-custom-tab--broken",
+      "description": "development:custom-tab:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-custom-tab&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "c6a02e7a01c23a2d33dc7cee3557c402d3eb9d1a6cdb4d654211df524d26ef07"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-custom-tab--fixed",
+      "description": "development:custom-tab:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-custom-tab&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "fd3246add1509fdaa66725b046ccf3131607bc0aa16c2a168bbc5769aa46a8c1"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-select--broken",
+      "description": "development:select:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-select&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "a8f2ba546faf186c7076f71dd51d760659e75f47b8edffb276f62a0522a6f069"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-select--fixed",
+      "description": "development:select:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-select&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "de354389b2addf9ad3fe3d905b03d90f4bdf09a76e4b45d73a8c2c2f1b53dad0"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-date-picker--broken",
+      "description": "development:date-picker:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-date-picker&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "f2d388133f9be859794854dfe95b37cda6ed9d32687a684261fa31f379ae2a51"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-date-picker--fixed",
+      "description": "development:date-picker:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-date-picker&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "aab842dc60cfb2ffb6100a5a7615b81eeb2d02c232e3df4cd683f22c856f28a0"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-accordion--broken",
+      "description": "development:accordion:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-accordion&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "ebcb51a8644d4821f188d6e9e6e589327263cfc46b9b035693ba1326652b028a"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-accordion--fixed",
+      "description": "development:accordion:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-accordion&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "e989241cfe3b59c3a80d8a3eb3964586509fbf12a43b1007e431ea80d488168f"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-carousel--broken",
+      "description": "development:carousel:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-carousel&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "40bae2d4b007e45e7cef20aa7d7ec8dbaf18146359b0e1115b5a065b326ebe36"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-carousel--fixed",
+      "description": "development:carousel:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-carousel&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "c4ca6f2162e8bdd9aad1b8af96d7e496d2ab647750c26d1f8a7f635f2720bd71"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-menu--broken",
+      "description": "held-out:menu:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-menu&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "02a641ce938a497717bdd02856733705bd5e6cb0db7f2c0856450c03b407bf64"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-menu--fixed",
+      "description": "held-out:menu:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-menu&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "d15337eac5e79d69ffb94cd0bc369f4cf0552ab08735e13b3fe00d622bb7b665"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-checkbox--broken",
+      "description": "held-out:checkbox:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-checkbox&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "e8203a763d558b652e9485a8d7b7e8bf454f9d00afa24797dbec2bace5b026ff"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-checkbox--fixed",
+      "description": "held-out:checkbox:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-checkbox&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "41e945a09207717959719458d6cf088afa77e99c6755898ebc0e68c8f549b4f5"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-form--broken",
+      "description": "held-out:form:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-form&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "05a5b1dac85328fa6779647bc76b7e9afdf724f995c3b8bb14d11e4a58bddcab"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-form--fixed",
+      "description": "held-out:form:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-form&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "b0926c15918e0e6d232303eaf8e7c63048f7b3b298bf7d9d6812a6c896f4ae7c"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-filter--broken",
+      "description": "held-out:filter:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-filter&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "9467d58f12104d95b94d61689e71581871d5eef93dde0faaf3299daa468bffb1"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "input-filter--fixed",
+      "description": "held-out:filter:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "input",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=input-filter&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "pointerAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          }
+        },
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "active"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "faf8b6a875f026139a9d04241c76fdf103cb1189a7baf5da1a8369dc35bdfa4d"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-cart--broken",
+      "description": "development:cart:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-cart&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "01d76313710435eaf18b2d831f5d42747b805d84084cd5f550c4524989ef7172"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-cart--fixed",
+      "description": "development:cart:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-cart&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "13296a9efad25c5b1cb11a63262bd26d38eb55917fcaee3ac0065534c9b4c4c5"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-validation--broken",
+      "description": "development:validation:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-validation&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "8f46d2298507084a2ec130ed8005d093e507f35e8e1ec6b06b73e40aab3e7de7"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-validation--fixed",
+      "description": "development:validation:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-validation&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "41784eedbe7ed7a848df29b1f6392f98fc1a30fce729bc3aeb6074f148570ac1"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-result-count--broken",
+      "description": "development:result-count:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-result-count&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "127064fd7c1f5dcf36299d7c9d9f24667bfbd26df1d6f7e9af7d321ee810ca03"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-result-count--fixed",
+      "description": "development:result-count:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-result-count&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "8c68a6979de44a60741b7e512ff8090e44f3f96cf9df8cd6fcc0800c50d11f65"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-autosave--broken",
+      "description": "development:autosave:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-autosave&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "d1c1864d53eaad8c7a4656cf2254cab554d75407e541c4ff415aaffcec9c9918"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-autosave--fixed",
+      "description": "development:autosave:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-autosave&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "b8a8c830f2dfbe384b3a5578188eb8fefc3c6128425f8d86098266cc040cccc6"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-filter--broken",
+      "description": "development:filter:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-filter&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "633c64c6bb5d621cd439a4bcd0eac571d7b36711e1b3f1d962b53a3d0d95237b"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-filter--fixed",
+      "description": "development:filter:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-filter&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "cf0b59db49affc93b4dee4333aff4d8040d010fd7053f651ccc81ee22d6dfe24"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-timeout--broken",
+      "description": "development:timeout:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-timeout&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "8b94fc38d217ebc8692862647a0e26c09c97f0679dce08bcdaed4c11e8ec6ed7"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-timeout--fixed",
+      "description": "development:timeout:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-timeout&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "b8edb569880e7ad40749e9ad648ae5bf1c97bcf11e7b7e218c79ffddd9719981"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-loading--broken",
+      "description": "held-out:loading:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-loading&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "681cf2e982091bd3fd3584920585d67f93b5d2f214ebd106d7ff13cfba963ad9"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-loading--fixed",
+      "description": "held-out:loading:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-loading&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "46390572fd659b92a418dedc929204709ec060168c8c8c8f45a78ea1e59895af"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-modal--broken",
+      "description": "held-out:modal:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-modal&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "0743f4c5fc2dc6a5fd8e52d71d2a5c09b6c29db50921b2e88c34bd501b92888d"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-modal--fixed",
+      "description": "held-out:modal:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-modal&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "dafc155a4000cf9d68056149776db6c78eaf4215989f4d8f98ded61146c93385"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-download--broken",
+      "description": "held-out:download:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-download&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "68d876b69e3d26a763dc85db93aa0d7ab25bcc807b4eb90645602f84f01c5d0b"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-download--fixed",
+      "description": "held-out:download:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-download&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "4bbd847da9b0686f7e098ef7b6c25092f8a957f15fc23e97b048179bd7b6a3c7"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-quantity--broken",
+      "description": "held-out:quantity:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-quantity&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "b7907093364a679d18f90b38fd37a075aaceb8e77b3c05f3526af62589e5ad58"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "perception-quantity--fixed",
+      "description": "held-out:quantity:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "perception",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=perception-quantity&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        },
+        {
+          "by": "id",
+          "id": "status"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "657fd7413eb57d0fa3a751dbefa5425a58e6f458b25635b3a0cfbdff10bf4fef"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-modal-open--broken",
+      "description": "development:modal-open:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-modal-open&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "closeAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "close"
+          }
+        },
+        "requireContainment": true,
+        "requireEscape": false,
+        "requireRestore": true
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "5460f3d4ea67e1d4ff4359f3e77ba4dcfde4cf3f4cf359c1081f980c494707a5"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-modal-open--fixed",
+      "description": "development:modal-open:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-modal-open&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "closeAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "close"
+          }
+        },
+        "requireContainment": true,
+        "requireEscape": false,
+        "requireRestore": true
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "b4ae51b89c5c1bc2b066eb3fc532c78ab14632addca87b14e30d2c1501c3d4ca"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-modal-close--broken",
+      "description": "development:modal-close:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-modal-close&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "closeAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "close"
+          }
+        },
+        "requireContainment": false,
+        "requireEscape": false,
+        "requireRestore": true
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "589f4c0844957e83d1ab8f910a20a0c383d75c91c0aa0e62247582e5258ccaff"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-modal-close--fixed",
+      "description": "development:modal-close:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-modal-close&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "closeAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "close"
+          }
+        },
+        "requireContainment": false,
+        "requireEscape": false,
+        "requireRestore": true
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "a1601d9fd8d920a3e5c7d08c7cec4c83c7e8ac3f16a77f6c57f09151df4922ff"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-drawer--broken",
+      "description": "development:drawer:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-drawer&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "closeAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "close"
+          }
+        },
+        "requireContainment": true,
+        "requireEscape": false,
+        "requireRestore": true
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "dbd04cd7277e58585f22ab978beb54c66620511bac42cf77f9d0ee56ebd83631"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-drawer--fixed",
+      "description": "development:drawer:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-drawer&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "closeAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "close"
+          }
+        },
+        "requireContainment": true,
+        "requireEscape": false,
+        "requireRestore": true
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "21ba5b629f57f2eaa4d08a0cb02cf2928b5020d5215c60dbf3a3f953e5b62e59"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-popover--broken",
+      "description": "development:popover:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-popover&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "closeAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "close"
+          }
+        },
+        "requireContainment": true,
+        "requireEscape": false,
+        "requireRestore": true
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "ab7ed6e9a7423cb13c3eb91c45653218574010ee2fda1529b4ca79cc34abbf68"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-popover--fixed",
+      "description": "development:popover:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-popover&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "closeAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "close"
+          }
+        },
+        "requireContainment": true,
+        "requireEscape": false,
+        "requireRestore": true
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "52095217c9ed202660ed5707782b2d3cc013904af7f381c56ff9dbdc44b11107"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-dom-replacement--broken",
+      "description": "development:update:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-dom-replacement&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "update",
+        "destination": {
+          "by": "id",
+          "id": "recovery"
+        },
+        "requireContainment": false,
+        "requireEscape": false,
+        "requireRestore": false
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "d773486d0a4525a45f64d39c28f28694e6290a341784f1dc951e14b9912d69d2"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-dom-replacement--fixed",
+      "description": "development:update:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-dom-replacement&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "update",
+        "destination": {
+          "by": "id",
+          "id": "recovery"
+        },
+        "requireContainment": false,
+        "requireEscape": false,
+        "requireRestore": false
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "7bfbcc9783d5e961558d5a76e57d1350775fbd5ec128bf3f336a78ce56822dae"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-validation--broken",
+      "description": "development:update:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-validation&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "update",
+        "destination": {
+          "by": "id",
+          "id": "recovery"
+        },
+        "requireContainment": false,
+        "requireEscape": false,
+        "requireRestore": false
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "501e7e02558e17f38a7d2bc91020496d1c847de7260f38337cea3681c23f84b9"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-validation--fixed",
+      "description": "development:update:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-validation&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "update",
+        "destination": {
+          "by": "id",
+          "id": "recovery"
+        },
+        "requireContainment": false,
+        "requireEscape": false,
+        "requireRestore": false
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "66e41c6d43981ece5681a4406f80ee0ac7bfa6d3ad6f9ef5928f91f09b74011d"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-spa-route--broken",
+      "description": "held-out:route:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-spa-route&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "route",
+        "destination": {
+          "by": "id",
+          "id": "recovery"
+        },
+        "requireContainment": false,
+        "requireEscape": false,
+        "requireRestore": false
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "2bd2b95508ff3aa080b8dde1ec44a63c600f636f06b5213afe4fd38cd4ae1bef"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-spa-route--fixed",
+      "description": "held-out:route:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-spa-route&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "route",
+        "destination": {
+          "by": "id",
+          "id": "recovery"
+        },
+        "requireContainment": false,
+        "requireEscape": false,
+        "requireRestore": false
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "2cd82d1cc3fcbeef84ccaf8cc89ef36d66984c3263605dbf9076d66bd6718898"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-removed-trigger--broken",
+      "description": "held-out:update:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-removed-trigger&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "update",
+        "destination": {
+          "by": "id",
+          "id": "recovery"
+        },
+        "requireContainment": false,
+        "requireEscape": false,
+        "requireRestore": false
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "0e1f6e98b3fae84893c6caa903d6479a010415eccaa88541c1d075606573d892"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-removed-trigger--fixed",
+      "description": "held-out:update:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-removed-trigger&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "effect"
+            },
+            "property": "attribute",
+            "attribute": "data-state",
+            "operator": "equals",
+            "expected": "complete"
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "update",
+        "destination": {
+          "by": "id",
+          "id": "recovery"
+        },
+        "requireContainment": false,
+        "requireEscape": false,
+        "requireRestore": false
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "6d301288a549060e5f5150fb86302f4346ef7eb4f58af3011844c779bedcd31d"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-nested-dialog--broken",
+      "description": "held-out:nested:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-nested-dialog&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "closeAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "close"
+          }
+        },
+        "requireContainment": true,
+        "requireEscape": false,
+        "requireRestore": true
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "6ec924e8b83184c6d07cefb5a6eb93f1c0a94bb0fba5bb80281f339fc8c197ab"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-nested-dialog--fixed",
+      "description": "held-out:nested:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-nested-dialog&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "closeAction": {
+          "type": "pointerClick",
+          "target": {
+            "by": "id",
+            "id": "close"
+          }
+        },
+        "requireContainment": true,
+        "requireEscape": false,
+        "requireRestore": true
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "4f1c6106c2f8defbfc992655d111471e6f1201c829c04a4391aa488dbb873a07"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-trap--broken",
+      "description": "held-out:trap:broken:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-trap&variant=broken&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "requireContainment": false,
+        "requireEscape": true,
+        "requireRestore": false
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "FAIL",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "a11c9782777326299b3fe078c2056826bc2dea6c9cdaf7bbd54378452df57edc"
+      }
+    },
+    {
+      "schemaVersion": "1",
+      "id": "focus-trap--fixed",
+      "description": "held-out:trap:fixed:fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204",
+      "primaryContract": "focus",
+      "setup": [
+        {
+          "type": "goto",
+          "url": "repo://benchmarks/transition-contracts/fixture.html?case=focus-trap&variant=fixed&fixture=cc01021d44124206cebf19e4442e83d08b6b1905cf0b81c07ed5124ed99ad204"
+        }
+      ],
+      "boundary": {
+        "keyboardAction": {
+          "type": "press",
+          "target": {
+            "by": "id",
+            "id": "trigger"
+          },
+          "key": "Enter"
+        }
+      },
+      "observationTargets": [
+        {
+          "by": "id",
+          "id": "effect"
+        }
+      ],
+      "expectedEffect": {
+        "mode": "all",
+        "assertions": [
+          {
+            "kind": "target",
+            "target": {
+              "by": "id",
+              "id": "dialog"
+            },
+            "property": "visible",
+            "operator": "equals",
+            "expected": true
+          }
+        ]
+      },
+      "focusContract": {
+        "kind": "dialog",
+        "trigger": {
+          "by": "id",
+          "id": "trigger"
+        },
+        "destination": {
+          "by": "id",
+          "id": "dialog-first"
+        },
+        "container": {
+          "by": "id",
+          "id": "dialog"
+        },
+        "requireContainment": false,
+        "requireEscape": true,
+        "requireRestore": false
+      },
+      "recoveryTarget": {
+        "by": "id",
+        "id": "recovery"
+      },
+      "expectedVerdict": "PASS",
+      "approval": {
+        "status": "approved",
+        "reviewer": "research-team",
+        "promptVersion": "datc-benchmark-v1",
+        "model": "fixture-authoring/manual-reviewed",
+        "contentHash": "e445779b657bd0706d211bbb5cfa9be7ea09b4fd4be2dad402c459792bcc6e1f"
+      }
+    }
+  ],
+  "contentHash": "c4c43c0470dda8d3a9a3a45207f444ca6feb3148e3348301cffdf935b1fb88be"
+}
